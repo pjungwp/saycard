@@ -44,8 +44,6 @@
   --live: #ff6b6b; --live-soft: #3a1c1f; --ok: #3fcf9f; --ok-soft: #12302a; --warn: #ffd27a; --warn-soft: #3a2e10;
   --chip: #222b38; --focus: #7aa7ff; --shadow: none; color-scheme: dark;
 }
-html { font-size: 16px; }
-html[data-size="s"] { font-size: 15px; } html[data-size="l"] { font-size: 18px; } html[data-size="xl"] { font-size: 20px; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 1rem/1.45 var(--body); min-height: 100dvh; }
@@ -58,13 +56,11 @@ svg { flex: none; }
 kbd { font: 700 .78rem/1 var(--body); background: var(--chip); color: var(--muted); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 6px; padding: 3px 6px; white-space: nowrap; }
 
 /* ---------- top bar ---------- */
-.topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 14px; min-height: var(--tb);
-  padding: calc(8px + env(safe-area-inset-top, 0px)) max(clamp(12px, 2vw, 24px), env(safe-area-inset-right, 0px)) 8px max(clamp(12px, 2vw, 24px), env(safe-area-inset-left, 0px));
-  background: var(--surface); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 10px; margin: 0; font: 800 1.45rem/1 var(--display); letter-spacing: -.01em; white-space: nowrap; }
-.logo { width: 40px; height: 40px; border-radius: 12px; background: var(--primary); color: #fff; display: grid; place-items: center; }
-.logo svg { width: 22px; height: 22px; }
-.tb-sep { width: 1px; height: 28px; background: var(--line); }
+.topbar { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line);
+  padding: env(safe-area-inset-top, 0px) max(clamp(12px, 2vw, 24px), env(safe-area-inset-right, 0px)) 0 max(clamp(12px, 2vw, 24px), env(safe-area-inset-left, 0px));
+  --ah-bg: var(--surface); --ah-ink: var(--ink); --ah-accent: var(--primary); --ah-line: var(--line2); --ah-button: var(--primary); --ah-button-ink: var(--primary-ink);
+  --ah-panel: var(--surface); --ah-panel-ink: var(--ink); --ah-focus: var(--focus); --ah-title-font: var(--display); }
+.topbar::part(nav) { gap: 10px; }
 .deckwrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .deckwrap > label { font-weight: 700; color: var(--muted); font-size: .92rem; }
 .deckfield { position: relative; min-width: 0; }
@@ -75,7 +71,6 @@ kbd { font: 700 .78rem/1 var(--body); background: var(--chip); color: var(--mute
 .seg button[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
 .seg.sm button { min-height: 32px; padding: 0 12px; font-size: .88rem; }
 .seg.sm button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
-.spacer { flex: 1; }
 .saved { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); white-space: nowrap; }
 .saved i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 .saved.bad i { background: var(--live); } .saved.bad { color: var(--live); }
@@ -144,7 +139,7 @@ textarea.field:focus { outline: none; border-color: var(--primary); }
 .micsub { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
 .micsub b { color: var(--ink); }
 .retry { margin-top: 6px; }
-.bigbtn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 0 18px; border-radius: 14px; font-size: 1.35rem; font-weight: 800; border: 1.5px solid var(--line2); background: var(--surface); color: var(--ink); white-space: nowrap; }
+.bigbtn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 0 18px; border-radius: 14px; font-size: 1.35rem; font-weight: 800; border: 1.5px solid var(--line2); background: var(--surface); color: var(--ink); line-height: 1.1; }
 .bigbtn svg { width: 28px; height: 28px; }
 .bigbtn kbd { font-size: .75rem; }
 .flipbtn { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); min-height: 72px; font-size: 1.55rem; box-shadow: 0 6px 18px rgba(31, 111, 229, .28); }
@@ -274,20 +269,20 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
   .layout { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
   .actionbar { position: sticky; bottom: 0; z-index: 10; margin: 0 -18px -14px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 14px 14px; }
 }
-@media (max-width: 860px) { .saved, .tbtn span { display: none; } }
+/* the shared header's four buttons need room: icons only, then the app's own controls on a second row */
+@media (max-width: 1439px) { .topbar::part(tool) { font-size: 0; gap: 0; padding: 0; } .topbar::part(nav) { flex: 1 1 0; } .tbtn span { display: none; } }
+@media (max-width: 1199px) { .saved { display: none; } }
 @media (max-width: 1099px) {
-  .topbar { flex-wrap: wrap; gap: 8px 10px; }
-  .tb-sep { display: none; }
-  .topbar::after { content: ""; order: 4; flex-basis: 100%; height: 0; }
-  .deckwrap { order: 5; flex: 1 1 0; } .deckwrap > label { display: none; }
-  .deckfield { flex: 1; min-width: 0; } #deck { width: 100%; }
-  .typeseg { order: 6; flex: none; }
+  .topbar::part(nav) { order: 3; flex: 1 0 100%; flex-wrap: wrap; gap: 6px; padding-bottom: 4px; }
+  .deckwrap { flex: 1 1 76px; } .deckwrap > label { display: none; }
+  .deckfield { flex: 1; } #deck { width: 100%; }
   .badge { white-space: nowrap; }
 }
 @media (max-width: 640px) {
   .layout { padding-top: 10px; gap: 12px; }
   .creator { padding: 12px; }
   .tagrow > label span { display: none; }
+  .sidehead { flex-wrap: wrap; }
   .actionbar { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "mic flip save" "info info info"; gap: 8px 10px; margin: 0 -12px -12px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
   .mic { grid-area: mic; width: 64px; height: 64px; } .mic svg { width: 28px; height: 28px; }
   .micinfo { grid-area: info; } .micstate { font-size: 1rem; } .micsub { font-size: .85rem; }
@@ -298,7 +293,9 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
   .bigbtn { gap: 6px; } .bigbtn svg { width: 22px; height: 22px; } .savebtn { font-size: 1.05rem; } .actionbar { grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 1fr); }
   .hints .speechto { flex-basis: 100%; }
   .grid2 { grid-template-columns: 1fr; }
+  .deckfield svg { display: none; } #deck { padding-left: 12px; } .typeseg button { padding: 0 8px; }
 }
+@media (max-width: 359px) { .topbar { position: static; } .deckwrap { flex-basis: 120px; } .fold > summary { flex-wrap: wrap; } }
 /* ---------- Look picker (Settings) ---------- */
 .looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); gap: 8px; }
 .look { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line2); border-radius: 10px; background: var(--surface); font-weight: 700; font-size: .92rem; text-align: left; }
@@ -319,12 +316,12 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
 }
 :root[data-skin] .panel { border-radius: var(--sk-radius); -webkit-backdrop-filter: var(--sk-blur); backdrop-filter: var(--sk-blur); }
 /* top bar: skin header gradient and header ink */
-:root[data-skin] .topbar { background: linear-gradient(120deg, var(--sk-hdr-1), var(--sk-hdr-2)); color: var(--sk-hdr-ink); border-bottom-color: var(--sk-line); -webkit-backdrop-filter: var(--sk-blur); backdrop-filter: var(--sk-blur); }
-:root[data-skin] .topbar :is(.brand, .tbtn, .tbtn svg, .deckwrap > label, .saved) { color: var(--sk-hdr-ink); }
+:root[data-skin] .topbar { --ah-bg: linear-gradient(120deg, var(--sk-hdr-1), var(--sk-hdr-2)); --ah-ink: var(--sk-hdr-ink); --ah-accent: var(--sk-hdr-ink); --ah-line: color-mix(in srgb, currentColor 30%, transparent);
+  --ah-panel: linear-gradient(var(--sk-surface), var(--sk-surface)), var(--sk-bg); -webkit-backdrop-filter: var(--sk-blur); backdrop-filter: var(--sk-blur); }
+:root[data-skin] .topbar :is(.tbtn, .tbtn svg, .deckwrap > label, .saved) { color: var(--sk-hdr-ink); }
 :root[data-skin] .topbar .tbtn:hover { background: color-mix(in srgb, var(--sk-hdr-ink) 12%, transparent); }
-:root[data-skin] .tb-sep { background: color-mix(in srgb, var(--sk-hdr-ink) 30%, transparent); }
 /* white text on accent */
-:root[data-skin] :is(.logo, .side.active .num, .mic) { color: var(--sk-on-accent); }
+:root[data-skin] :is(.side.active .num, .mic) { color: var(--sk-on-accent); }
 :root[data-skin] :is(.mic.paused, .mic.error) { background: var(--sk-surface); }
 :root[data-skin] :is(.mic, .flipbtn) { box-shadow: var(--sk-shadow); }
 :root[data-skin] .flipbtn kbd { background: color-mix(in srgb, var(--sk-on-accent) 18%, transparent); border-color: color-mix(in srgb, var(--sk-on-accent) 35%, transparent); }
@@ -340,11 +337,17 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
 /* the footnote sits on the background art, so give it a panel */
 :root[data-skin] .foot { background: var(--sk-surface); border: 1px solid var(--sk-line); border-radius: var(--sk-radius-sm); padding: 8px 12px; margin: 0; -webkit-backdrop-filter: var(--sk-blur); backdrop-filter: var(--sk-blur); }
 </style>
+<script>
+// Text size moved from Settings to the header: carry over the old choice once.
+try {
+  const old = JSON.parse(localStorage.getItem('saycard.settings') || '{}').textSize;
+  if (old && !localStorage.getItem('saycard.text-size')) localStorage.setItem('saycard.text-size', { l: '115', xl: '130' }[old] || '100');
+} catch (e) {}
+</script>
+<script src="app-header.js"></script>
 </head>
 <body>
-<header class="topbar" id="topbar">
-  <h1 class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>SayCard</h1>
-  <span class="tb-sep" aria-hidden="true"></span>
+<app-header class="topbar" id="topbar" app-title="SayCard" accent="Card" logo="none" home="./" text-key="saycard.text-size" share-url="https://saycard.netlify.app">
   <div class="deckwrap">
     <label for="deck">Deck</label>
     <div class="deckfield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>
@@ -354,11 +357,14 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
     <button type="button" id="typeBasic" aria-pressed="true">Basic</button>
     <button type="button" id="typeCloze" aria-pressed="false">Cloze</button>
   </div>
-  <span class="spacer"></span>
   <span class="saved" id="saved" title="Cards and your current draft are kept in this browser"><i></i><span id="savedT">All changes saved</span></span>
   <button class="tbtn" id="openSettings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
   <button class="tbtn" id="openHelp" type="button" aria-label="Help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span>Help</span></button>
-</header>
+  <div slot="about">
+    <p>Dictate flashcards by voice and send them to Anki.</p>
+    <p>Cards stay in this browser until you send them to Anki. Your browser’s speech service (Google in Chrome, Apple in Safari) turns voice into text, so don’t dictate patient information.</p>
+  </div>
+</app-header>
 
 <main class="layout" id="layout">
   <!-- ================= card creator ================= -->
@@ -470,15 +476,11 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
   <form method="dialog">
     <div class="dlg-h"><h2 id="setH">Settings</h2><button class="xbtn" value="ok" aria-label="Close">✕</button></div>
     <div class="dlg-b">
-      <div class="grid2">
-        <div class="f"><label for="lang">Dictation language</label>
+      <div class="f"><label for="lang">Dictation language</label>
           <select id="lang">
             <option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="es-US">Español (EE. UU.)</option>
             <option value="zh-TW">中文（台灣）</option><option value="zh-CN">中文（中国大陆）</option><option value="ko-KR">한국어</option><option value="ja-JP">日本語</option><option value="hi-IN">हिन्दी</option>
           </select></div>
-        <div class="f"><label for="textSize">Text size</label>
-          <select id="textSize"><option value="s">Small</option><option value="m">Standard</option><option value="l">Large</option><option value="xl">Extra large</option></select></div>
-      </div>
       <div class="f"><span class="lbl" id="lookLbl">Look</span>
         <div class="looks" id="looks" role="group" aria-labelledby="lookLbl"></div></div>
       <label class="check"><input type="checkbox" id="autoFlip"><span>Keep listening after a card is saved (ready for the next card)</span></label>
@@ -544,7 +546,7 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   // ---------- state (same storage keys as before, so existing cards and drafts carry over) ----------
-  const settings = Object.assign({ lang: 'en-US', punct: true, autoFlip: true, acUrl: 'http://127.0.0.1:8765', basicModel: 'Basic', clozeModel: 'Cloze', textSize: 'm' }, load('settings', {}));
+  const settings = Object.assign({ lang: 'en-US', punct: true, autoFlip: true, acUrl: 'http://127.0.0.1:8765', basicModel: 'Basic', clozeModel: 'Cloze' }, load('settings', {}));
   let cards = load('cards', []);
   const draft = Object.assign({ type: 'basic', front: '', back: '', deck: '', tags: '', active: 'front' }, load('draft', {}));
   let editingId = null, showAll = false, pendingMark = [], tags = [], snips = [];
@@ -905,8 +907,12 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
     m.style.top = (r.bottom + hh + 8 > innerHeight ? Math.max(8, r.top - hh - 4) : r.bottom + 4) + 'px';
     m.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; closeMenu(); rowAction(b.dataset.act, c); btn.focus(); });
     m.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); btn.focus(); } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const bs = $$('button', m), i = bs.indexOf(document.activeElement); bs[(i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length].focus(); } });
-    m.querySelector('button').focus();
+    m.querySelector('button').focus(); trail.panel();
   }
+  // Back closes the open window or card menu. SayCard has one screen, so the next Back leaves it; the draft is saved as you go.
+  const openPopup = () => $('#rowMenu') || $('dialog[open]');
+  const trail = AppBack.screens({ at: () => ({}), go: () => true, open: () => !!openPopup(), back: () => { const p = openPopup(); if (p.close) p.close(); else closeMenu(); } });
+  document.addEventListener('app-home', e => { e.preventDefault(); scrollTo(0, 0); });
   function closeMenu() { const m = $('#rowMenu'); if (m) m.remove(); }
   function rowAction(k, c) {
     if (k === 'edit') return editCard(c.id);
@@ -1025,7 +1031,7 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const t = e.target, typing = t.closest && t.closest('input, textarea, select, [contenteditable="true"]');
-    if (typing || document.querySelector('dialog[open]') || $('#rowMenu')) return;
+    if (typing || openPopup() || $('#topbar').shadowRoot.querySelector('dialog[open]')) return;
     const k = e.key.toLowerCase();
     if (k === 'f') { e.preventDefault(); flipCard('key'); }
     else if (k === 's') { e.preventDefault(); saveCard('key'); }
@@ -1037,17 +1043,16 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
   // settings & help
   const sdlg = $('#settings'), hdlg = $('#help');
   $('#openSettings').addEventListener('click', () => {
-    $('#lang').value = settings.lang; $('#punct').checked = settings.punct; $('#autoFlip').checked = settings.autoFlip; $('#textSize').value = settings.textSize;
+    $('#lang').value = settings.lang; $('#punct').checked = settings.punct; $('#autoFlip').checked = settings.autoFlip;
     $('#acUrl').value = settings.acUrl; $('#basicModel').value = settings.basicModel; $('#clozeModel').value = settings.clozeModel;
-    sdlg.showModal();
+    sdlg.showModal(); trail.panel();
   });
-  $('#textSize').addEventListener('change', e => { document.documentElement.dataset.size = e.target.value; });
   sdlg.addEventListener('close', () => {
     const langChanged = settings.lang !== $('#lang').value;
-    settings.lang = $('#lang').value; settings.punct = $('#punct').checked; settings.autoFlip = $('#autoFlip').checked; settings.textSize = $('#textSize').value;
+    settings.lang = $('#lang').value; settings.punct = $('#punct').checked; settings.autoFlip = $('#autoFlip').checked;
     settings.acUrl = $('#acUrl').value.trim() || 'http://127.0.0.1:8765';
     settings.basicModel = $('#basicModel').value.trim() || 'Basic'; settings.clozeModel = $('#clozeModel').value.trim() || 'Cloze';
-    store('settings', settings); document.documentElement.dataset.size = settings.textSize;
+    store('settings', settings);
     if (langChanged && listening) { listening = false; try { rec.abort(); } catch (e) {} setTimeout(startListening, 200); }
   });
   // Look: shared app-skins pack (skins/), saved on this device; applies at once
@@ -1064,7 +1069,7 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
     if (focusId !== undefined) box.querySelector(`[data-look="${focusId}"]`)?.focus();
   }
   renderLooks();
-  const openHelp = sec => { hdlg.showModal(); const t = sec === 'voice' ? $('#helpVoice') : sec === 'anki' ? $('#helpAnki') : null; if (t) t.scrollIntoView({ block: 'start' }); };
+  const openHelp = sec => { hdlg.showModal(); trail.panel(); const t = sec === 'voice' ? $('#helpVoice') : sec === 'anki' ? $('#helpAnki') : null; if (t) t.scrollIntoView({ block: 'start' }); };
   $('#openHelp').addEventListener('click', () => openHelp());
   $$('[data-help]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openHelp(b.dataset.help); }));
 
@@ -1078,7 +1083,6 @@ dialog::backdrop { background: rgba(10, 14, 22, .5); }
   if (window.ResizeObserver) new ResizeObserver(setTb).observe(tb); setTb();
 
   // ---------- init ----------
-  document.documentElement.dataset.size = settings.textSize;
   el.front.value = draft.front || ''; el.back.value = draft.back || ''; el.deck.value = draft.deck || ''; tags = tagList(draft.tags || ''); renderTags();
   setType(draft.type || 'basic'); setActive(draft.active || 'front');
   setMode(mode); folds(); micUI(); render();
